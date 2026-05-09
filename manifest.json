@@ -1,0 +1,15 @@
+{
+  "name": "Sales HQ Pro",
+  "short_name": "SalesHQ",
+  "start_url": "SalesHQ_Pro.html",
+  "display": "standalone",
+  "background_color": "#F4F4F5",
+  "theme_color": "#0A2351",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/5501/5501375.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

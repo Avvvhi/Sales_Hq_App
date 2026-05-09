@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#0A2351">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sales HQ Pro">
+<title>Sales HQ Pro</title>
+
+<link rel="manifest" href="manifest.json">
+
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+:root{--bg:#F4F4F5;--c1:#18181B;--c2:#71717A;--bp:#0A2351;--bs:#1E3A8A;--acc:#3B82F6;--sh:0 4px 12px rgba(0,0,0,0.05);--br:16px}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--c1);font-family:'IBM Plex Sans',sans-serif;line-height:1.5;overflow-x:hidden}
+/* Baki saara CSS wahi rahega jo aapki file mein tha... */
+</style>
+</head>
+<body>
+
+<div id="install-banner" style="display:none; background:var(--bp); color:white; padding:15px; margin:10px; border-radius:12px; justify-content:space-between; align-items:center; box-shadow:var(--sh);">
+  <div>
+    <div style="font-weight:700">Install SalesHQ Pro</div>
+    <div style="font-size:12px; opacity:0.8">Home screen par add karein</div>
+  </div>
+  <button id="install-btn" style="background:white; color:var(--bp); border:none; padding:8px 15px; border-radius:8px; font-weight:700; cursor:pointer">Install</button>
+</div>
+
+<div id="app"></div>
+
+<script>
+// SERVICE WORKER REGISTER
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(err => console.log('SW failed', err));
+  });
+}
+
+// INSTALL LOGIC
+let deferredPrompt;
+const installBanner = document.getElementById('install-banner');
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  installBanner.style.display = 'flex';
+});
+
+document.getElementById('install-btn').addEventListener('click', async () => {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    const { outcome } = await deferredPrompt.userChoice;
+    if (outcome === 'accepted') installBanner.style.display = 'none';
+    deferredPrompt = null;
+  }
+});
+
+/* Yahan aapka baaki saara JS (DB logic, Render functions, etc.) paste karein jo purani file mein tha */
+</script>
+</body>
+</html>
